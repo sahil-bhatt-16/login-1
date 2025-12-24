@@ -1,0 +1,195 @@
+/* =========
+   Base reset
+   ========= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box; /* Ensures padding/border don't break layouts */
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  line-height: 1.5;
+  color: #111827;
+  background: #0b1220;
+}
+
+/* =========
+   Layout
+   ========= */
+.page {
+  min-height: 100%;
+  display: grid;
+  place-items: center; /* Centers the card both vertically and horizontally */
+  padding: 24px;
+}
+
+.card {
+  width: 100%;
+  max-width: 420px;
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.card__header {
+  margin-bottom: 16px;
+}
+
+.card__title {
+  margin: 0;
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+}
+
+.card__subtitle {
+  margin: 6px 0 0;
+  color: #6b7280;
+  font-size: 0.95rem;
+}
+
+.card__footer {
+  margin-top: 14px;
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  color: #6b7280;
+  font-size: 0.95rem;
+}
+
+/* =========
+   Form fields
+   ========= */
+.form {
+  display: grid;
+  gap: 14px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.field__label {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.field__row {
+  display: grid;
+  grid-template-columns: 1fr auto; /* Input grows, button stays compact */
+  gap: 8px;
+  align-items: center;
+}
+
+.field__input {
+  width: 100%;
+  padding: 12px 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.field__input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+}
+
+.field__hint {
+  color: #6b7280;
+  font-size: 0.85rem;
+}
+
+/* Invalid state toggled by JS */
+.field__input.is-invalid {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.12);
+}
+
+/* =========
+   Buttons & links
+   ========= */
+.btn {
+  border: 0;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 80ms ease, filter 120ms ease;
+  user-select: none;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn--primary {
+  background: #2563eb;
+  color: #fff;
+}
+
+.btn--primary:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.btn--ghost {
+  background: #f3f4f6;
+  color: #111827;
+  padding: 12px 12px;
+}
+
+.btn--ghost:hover {
+  filter: brightness(0.98);
+}
+
+.link {
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+/* =========
+   Row & message
+   ========= */
+.form__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #374151;
+  font-size: 0.95rem;
+}
+
+.message {
+  margin: 0;
+  min-height: 1.25rem; /* Keeps layout from jumping when message appears */
+  font-size: 0.95rem;
+}
+
+.message--error {
+  color: #dc2626;
+}
+
+.message--success {
+  color: #16a34a;
+}

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Login</title>
+
+  <!-- Link external CSS (separation of concerns) -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!--
+    Main container centers the card.
+    "main" improves semantics for accessibility and SEO.
+  -->
+  <main class="page">
+    <section class="card" aria-labelledby="loginTitle">
+      <header class="card__header">
+        <h1 id="loginTitle" class="card__title">Sign in</h1>
+        <p class="card__subtitle">Use your email and password.</p>
+      </header>
+
+      <!--
+        novalidate prevents browser default popups so we can handle validation consistently in JS.
+        aria-describedby points to helper/error text region for screen readers.
+      -->
+      <form id="loginForm" class="form" novalidate aria-describedby="formMessage">
+        <div class="field">
+          <label class="field__label" for="email">Email</label>
+          <!--
+            inputmode helps mobile keyboards.
+            autocomplete supports browser password managers.
+          -->
+          <input
+            id="email"
+            name="email"
+            type="email"
+            class="field__input"
+            placeholder="name@example.com"
+            inputmode="email"
+            autocomplete="username"
+            required
+          />
+          <small class="field__hint">Enter a valid email address.</small>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="password">Password</label>
+
+          <!-- Input + toggle button grouped for better layout -->
+          <div class="field__row">
+            <input
+              id="password"
+              name="password"
+              type="password"
+              class="field__input"
+              placeholder="Your password"
+              autocomplete="current-password"
+              minlength="8"
+              required
+            />
+
+            <!--
+              type="button" avoids form submission.
+              aria-pressed is updated by JS for accessibility.
+            -->
+            <button
+              id="togglePassword"
+              class="btn btn--ghost"
+              type="button"
+              aria-label="Show password"
+              aria-pressed="false"
+            >
+              Show
+            </button>
+          </div>
+
+          <small class="field__hint">Minimum 8 characters.</small>
+        </div>
+
+        <div class="form__row">
+          <label class="checkbox">
+            <input id="remember" name="remember" type="checkbox" />
+            <span>Remember me</span>
+          </label>
+
+          <!-- Use a real link URL when you have it -->
+          <a class="link" href="#" rel="nofollow">Forgot password?</a>
+        </div>
+
+        <!--
+          Status region updated by JS.
+          aria-live allows screen readers to announce changes.
+        -->
+        <p id="formMessage" class="message" role="status" aria-live="polite"></p>
+
+        <button id="loginBtn" class="btn btn--primary" type="submit">
+          Sign in
+        </button>
+
+        <footer class="card__footer">
+          <span>Don’t have an account?</span>
+          <a class="link" href="#" rel="nofollow">Create one</a>
+        </footer>
+      </form>
+    </section>
+  </main>
+
+  <!-- Load JS after HTML for faster initial render and no need for DOMContentLoaded -->
+  <script src="script.js" defer></script>
+</body>
+</html>
